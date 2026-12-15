@@ -98,7 +98,6 @@
       el.classList.toggle('active', el.dataset.langBtn === state.lang);
     });
     updatePagerUI();
-    updateMusicUI();
   }
 
   // ==================== 翻頁控制 ====================
@@ -417,20 +416,6 @@
     bd.classList.remove('open'); bd.setAttribute('aria-hidden', 'true');
   }
 
-  // ==================== 配樂狀態 ====================
-  function updateMusicUI() {
-    const player = window.ZhaoMusic;
-    const btn = document.getElementById('musicToggle');
-    const lbl = document.getElementById('musicLabel');
-    const ic = document.getElementById('musicIcon');
-    const tr = player.tracks[player.trackIndex];
-    const tName = state.lang === 'sc' ? tr.nameSC : tr.nameTC;
-    btn.classList.toggle('playing', player.isPlaying);
-    ic.textContent = player.isPlaying ? '♫' : '♪';
-    lbl.textContent = player.isPlaying ? `${tName} (${player.trackIndex + 1}/5)` : T('大提琴五曲・自動播放');
-  }
-  window.ZhaoMusic.onStateChange = updateMusicUI;
-
   function renderAll() {
     applyStaticLang();
     renderTOC();
@@ -487,7 +472,6 @@
       renderAll();
       return;
     }
-    if (e.target.closest('#musicToggle')) { window.ZhaoMusic.toggle(); updateMusicUI(); return; }
 
     const bb = e.target.closest('[data-branch]');
     if (bb) { state.branch = bb.dataset.branch; document.querySelectorAll('[data-branch]').forEach(b => b.classList.toggle('active', b === bb)); renderTree(); return; }
@@ -541,5 +525,4 @@
   });
 
   renderAll();
-  window.ZhaoMusic.enableAutoPlay();
 })();
