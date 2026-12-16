@@ -488,78 +488,89 @@ html, body {
   padding: 8px 18px;
 }
 
-/* ---------- 目錄頁（全書總目） ---------- */
+/* ---------- 目錄頁（全書總目：優雅雙欄書頁卡片，手機自動單欄全寬） ---------- */
 .toc-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
   margin-top: 10px;
 }
 
 .toc-entry {
   background: var(--paper-card);
   border: 1.5px solid var(--border);
-  border-left: 5px solid var(--seal-red);
-  border-radius: 10px;
-  padding: 20px 24px;
-  transition: all 0.22s;
+  border-top: 4px solid var(--seal-red);
+  border-radius: 12px;
+  padding: 20px 22px;
+  transition: all 0.22s ease;
   box-shadow: 0 3px 12px rgba(26, 23, 20, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toc-entry.toc-wide {
+  grid-column: 1 / -1;
 }
 
 .toc-entry:hover {
   border-color: var(--seal-red);
-  transform: translateX(4px);
-  box-shadow: 0 8px 24px rgba(158, 42, 43, 0.12);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(158, 42, 43, 0.12);
 }
 
-.toc-main-row {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
+.toc-header-click {
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toc-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .toc-vol {
-  font-size: 15px;
+  display: inline-block;
+  font-size: 13px;
   font-weight: 700;
   color: var(--seal-red);
+  background: var(--seal-red-soft);
+  padding: 3px 11px;
+  border-radius: 999px;
   letter-spacing: 0.1em;
-  min-width: 72px;
   font-family: var(--font-sans);
 }
 
-.toc-name {
-  font-size: 21px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: 0.08em;
-}
-
-.toc-dots {
-  flex: 1;
-  border-bottom: 2px dotted var(--border-strong);
-  margin: 0 8px;
-  min-width: 24px;
-}
-
 .toc-go {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--seal-red);
   font-family: var(--font-sans);
   white-space: nowrap;
 }
 
+.toc-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+}
+
 .toc-desc {
-  margin-top: 6px;
-  padding-left: 86px;
-  font-size: 15px;
+  font-size: 14.8px;
   color: var(--ink-muted);
+  line-height: 1.68;
 }
 
 .toc-sublinks {
-  margin-top: 12px;
-  padding-left: 86px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -576,12 +587,38 @@ html, body {
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.18s;
+  text-align: left;
 }
 
 .toc-sub-btn:hover {
   background: var(--seal-red);
   border-color: var(--seal-red);
   color: #FFFDF8;
+}
+
+.toc-details {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.toc-details summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--celadon);
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toc-details summary::-webkit-details-marker { display: none; }
+
+.toc-details[open] .toc-sublinks {
+  border-top: none;
+  padding-top: 10px;
 }
 
 /* ---------- 卷首序言 & 遷徙圖 ---------- */
@@ -1008,7 +1045,7 @@ html, body {
 .lb-counter { color: var(--gold-bright); font-size: 13.5px; font-family: var(--font-sans); }
 
 @media (max-width: 960px) {
-  .cover-inner-frame, .story-book-card, .story-book-card:nth-child(even), .migration-grid, .story-pills-grid, .homecoming-switch {
+  .toc-list, .cover-inner-frame, .story-book-card, .story-book-card:nth-child(even), .migration-grid, .story-pills-grid, .homecoming-switch {
     grid-template-columns: 1fr;
   }
   .story-book-card:nth-child(even) .story-img-frame { order: 0; }

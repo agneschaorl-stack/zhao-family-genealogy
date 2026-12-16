@@ -148,13 +148,15 @@
     }
   }
 
-  // ==================== 目錄渲染（含子篇直達按鈕） ====================
+  // ==================== 目錄渲染（優雅雙欄書頁卡片，橫向舒展易讀） ====================
   function renderTOC() {
     const tocWrap = document.getElementById('tocList');
     const chapters = BOOK_PAGES.filter(p => !['cover', 'toc', 'colophon'].includes(p.id));
     tocWrap.innerHTML = chapters.map(ch => {
       let subHtml = '';
+      let isWide = false;
       if (ch.id === 'stories') {
+        isWide = true;
         subHtml = `<div class="toc-sublinks">${DATA.stories.map(st =>
           `<button class="toc-sub-btn" data-toc-story="${st.id}">${T(st.num)}・${T(st.title)}</button>`
         ).join('')}</div>`;
@@ -164,19 +166,23 @@
           <button class="toc-sub-btn" data-toc-hc="mama">${T('1989 媽媽返鄉探親')}</button>
         </div>`;
       } else if (ch.id === 'gallery') {
-        subHtml = `<div class="toc-sublinks">${GALLERY_ALBUMS.map(a =>
-          `<button class="toc-sub-btn" data-toc-album="${a.key}">${T(a.label)}</button>`
-        ).join('')}</div>`;
+        subHtml = `<details class="toc-details">
+          <summary>▾ ${T('展開快速跳轉十大分類相簿（共 115 幀）')}</summary>
+          <div class="toc-sublinks">${GALLERY_ALBUMS.map(a =>
+            `<button class="toc-sub-btn" data-toc-album="${a.key}">${T(a.label)}</button>`
+          ).join('')}</div>
+        </details>`;
       }
       return `
-        <div class="toc-entry">
-          <div class="toc-main-row" data-go-page="${ch.id}">
-            <span class="toc-vol">${T(ch.vol)}</span>
-            <span class="toc-name">${T(ch.title)}</span>
-            <span class="toc-dots"></span>
-            <span class="toc-go">${T('進入閱讀')} →</span>
+        <div class="toc-entry ${isWide ? 'toc-wide' : ''}">
+          <div class="toc-header-click" data-go-page="${ch.id}">
+            <div class="toc-top-row">
+              <span class="toc-vol">${T(ch.vol)}</span>
+              <span class="toc-go">${T('進入閱讀')} →</span>
+            </div>
+            <div class="toc-name">${T(ch.title)}</div>
+            <div class="toc-desc">${T(ch.desc)}</div>
           </div>
-          <div class="toc-desc">${T(ch.desc)}</div>
           ${subHtml}
         </div>
       `;
