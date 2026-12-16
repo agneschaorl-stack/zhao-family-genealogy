@@ -30,14 +30,17 @@
       </div>
 
       <!-- 六大清晰主分層頁籤 -->
-      <nav class="main-nav" aria-label="主分類導覽">
-        <button class="nav-btn active" data-view="preface">卷首・序言</button>
-        <button class="nav-btn featured-tab" data-view="stories">家風記憶</button>
-        <button class="nav-btn" data-view="tree">世系樹狀圖</button>
-        <button class="nav-btn" data-view="chronicle">百年大事記</button>
-        <button class="nav-btn" data-view="homecoming">千里返鄉</button>
-        <button class="nav-btn" data-view="gallery">家族影像館</button>
-      </nav>
+      <div class="main-nav-wrap">
+        <nav class="main-nav" aria-label="主分類導覽">
+          <button class="nav-btn active" data-view="preface">卷首・序言</button>
+          <button class="nav-btn featured-tab" data-view="stories">家風記憶</button>
+          <button class="nav-btn" data-view="tree">世系樹狀圖</button>
+          <button class="nav-btn" data-view="chronicle">百年大事記</button>
+          <button class="nav-btn" data-view="homecoming">千里返鄉</button>
+          <button class="nav-btn" data-view="gallery">家族影像館</button>
+        </nav>
+        <div class="nav-scroll-hint">⇆ 可左右移動選單，查看更多欄目內容</div>
+      </div>
 
       <!-- 右側工具：繁簡切換 -->
       <div class="header-tools">
@@ -111,10 +114,13 @@
         <article class="paper-card">
           <div class="section-heading">
             <span class="section-seal">輯譜序</span>
-            <h2>寫給趙家世代子孫的話</h2>
+            <div class="preface-heading-stack">
+              <h2>輯譜序・「一番相見一番老，能得幾時為弟兄」</h2>
+              <div class="preface-sub-line">寫給趙家後代子孫的話</div>
+            </div>
           </div>
           <div class="preface-body">
-            <p>我們常在團聚的餐桌上，聽長輩提起過去的點滴，卻也常常在心裡惦記：隨著歲月慢慢流轉，那些曾經真實走過的時代、離散與重逢，會不會有一天漸漸模糊？於是，我們這群趙家第三代的兄弟姊妹，跨越了海峽與城市，把散落在泛黃信箋、老相冊與長輩記憶裡的故事，一點一滴拼湊、整理成這部家譜——只希望能把這份血脈裡的溫度，好好留給未來的每一代人。</p>
+            <p>我們常在團聚的餐桌上，聽長輩提起過去的點滴，卻也常常在心裡惦記：隨著歲月慢慢流轉，那些曾經真實走過的時代、離散與重逢，會不會有一天漸漸模糊？記得爸爸提到爺爺常說「一番相見一番老，能得幾時為弟兄」，這番話於今想起，也特別有感。因為懷念，就會想要好好記住，所以，我們這群趙家第三代的兄弟姊妹，跨越了海峽與城市，把散落在泛黃信箋、老相冊與長輩記憶裡的故事，一點一滴拼湊、整理成這部家譜——只希望能把這份血脈裡的溫度，好好留給未來的每一代人。</p>
             <p>我們的故事，從河北望都縣所藥村開始。爺爺趙福海（字曉樓）生於清光緒七年（1881年），年輕時投筆從戎、歷經北洋風雲，官授陸軍少將；卸下戎裝後定居濟南，投身紅卍字會行善安家，為趙家立下了厚實端正的家風。後來大時代的浪潮驟然襲來，1949年底一家人被迫分隔海峽兩岸：爸爸與媽媽渡海來到台灣，在花蓮與台北重新扎根；奶奶帶著年幼的四叔回到望都老家，大伯守著濟南，三叔遠赴東北哈爾濱奉獻廿四載後定居北京，大姑一家則長居望都谷家村。</p>
             <p>整整三十四年的音訊斷絕，沒有沖淡彼此的牽掛。1983年春天，一封跨海轉寄的家書終於重新接起了親情；1986年，四叔在望都創立寓意「望月思親」的望月樓；1988年，爸爸闊別近四十載首度返鄉，四兄弟終於再次圍坐同桌；1989年，媽媽也如願踏上歸途，在中秋月圓下與趙、劉兩家親友盛大團圓。</p>
             <p>如今先輩雖已漸次遠行，但第五代的新生命已在兩岸陸續綻放。願每一位翻開這部家譜的趙家子孫，無論將來走得多遠，都能清楚看見自己的來處，也永遠記得——我們是一家人，心始終緊緊相連。</p>
@@ -221,6 +227,7 @@
       <div class="tree-canvas-wrap">
         <div class="genealogy-tree" id="genealogyTreeRoot"></div>
       </div>
+      <div class="tree-scroll-hint">⇆ 提示：可左右移動畫面或拖曳卷軸，以查看更多家族成員資料</div>
 
       <div class="section-heading" style="margin-top:34px;">
         <span class="section-seal">旁系外家</span>

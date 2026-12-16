@@ -122,6 +122,25 @@ body {
   font-family: var(--font-sans);
 }
 
+.main-nav-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.nav-scroll-hint {
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 /* 主分層頁籤 */
 .main-nav {
   display: flex;
@@ -131,6 +150,8 @@ body {
   padding: 4px;
   border-radius: 999px;
   border: 1px solid var(--border);
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .nav-btn {
@@ -502,6 +523,33 @@ body {
   font-size: 22px;
   letter-spacing: 0.1em;
   color: var(--ink-primary);
+}
+
+.preface-heading-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.preface-sub-line {
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  letter-spacing: 0.14em;
+}
+
+.tree-scroll-hint {
+  margin-top: -16px;
+  margin-bottom: 28px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--seal-red);
+  background: var(--seal-red-soft);
+  border: 1px dashed rgba(158, 42, 43, 0.35);
+  border-radius: 999px;
+  padding: 8px 18px;
 }
 
 .preface-body p {
