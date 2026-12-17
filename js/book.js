@@ -8,7 +8,7 @@
   const BOOK_PAGES = [
     { id: 'cover',      vol: '封面', title: '曉樓遺澤・望月長河｜河北望都趙氏家譜' },
     { id: 'toc',        vol: '目錄', title: '全書總目' },
-    { id: 'preface',    vol: '卷首・輯譜序', title: '歲月留聲・念想成譜', desc: '一番相見一番老，能得幾時為弟兄——趙氏第三代子孫共同輯譜的初心、海內外親人致謝與譜中稱謂說明。' },
+    { id: 'preface',    vol: '卷首・輯譜序', title: '歲月留聲・念想成譜', desc: '一番相見一番老，能得幾時為弟兄。趙氏第三代子孫共同輯譜的初心、海內外親人致謝與譜中稱謂說明。' },
     { id: 'migration',  vol: '卷一', title: '遷徙圖・趙氏百年遷徙足跡', desc: '從河北望都出發，歷經保定北京、揚州江陰、山東濟南、東北黑龍江至台灣與美國的六大遷徙足跡。' },
     { id: 'stories',    vol: '卷二', title: '家風記憶・望月情深', desc: '先祖風範、時代烽火、千里重逢與望月思親（2026-10-27）四篇核心家族篇章。' },
     { id: 'tree',       vol: '卷三', title: '五代世系譜・家族人物樹狀圖', desc: '完整呈現第一代至第五代互動世系樹狀圖、人物生平詳卡與旁系外家記載。' },
@@ -91,7 +91,7 @@
       if (!si.dataset.origPh) si.dataset.origPh = si.placeholder;
       si.placeholder = T(si.dataset.origPh);
     }
-    document.title = T('曉樓遺澤・望月長河｜河北望都趙氏家譜');
+    document.title = T('曉樓遺澤・望月長河｜河北望都趙氏家譜（電子典藏書版）');
     document.documentElement.setAttribute('data-lang', state.lang);
     document.documentElement.setAttribute('lang', state.lang === 'sc' ? 'zh-Hans' : 'zh-Hant');
     document.querySelectorAll('[data-lang-btn]').forEach(el => {
