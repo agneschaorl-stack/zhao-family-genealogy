@@ -740,6 +740,7 @@ html, body {
   display: grid;
   grid-template-columns: 420px 1fr;
   box-shadow: 0 4px 16px rgba(26, 23, 20, 0.05);
+  scroll-margin-top: 110px;
 }
 
 .story-book-card:nth-child(even) {

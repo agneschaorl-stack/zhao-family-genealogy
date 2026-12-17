@@ -1529,6 +1529,7 @@ body {
   box-shadow: var(--shadow-sm);
   display: grid;
   grid-template-columns: 440px 1fr;
+  scroll-margin-top: 140px;
 }
 
 .story-card:nth-child(even) {
@@ -1623,13 +1624,13 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  background: rgba(24, 21, 18, 0.72);
+  z-index: 300;
+  background: rgba(24, 21, 18, 0.74);
   backdrop-filter: blur(6px);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 24px 18px;
 }
 
 .modal-backdrop.open { display: flex; }

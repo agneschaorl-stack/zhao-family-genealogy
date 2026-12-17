@@ -101,6 +101,14 @@
   }
 
   // ==================== 翻頁控制 ====================
+  function scrollToElementSafely(el) {
+    if (!el) return;
+    const bar = document.querySelector('.book-topbar');
+    const offset = (bar ? bar.getBoundingClientRect().height : 70) + 20;
+    const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
+    window.scrollTo({ top: targetTop, behavior: 'smooth' });
+  }
+
   function goPage(pageId, recordHistory = true, scrollToElId = null) {
     if (!BOOK_PAGES.some(p => p.id === pageId)) return;
     if (recordHistory && state.pageId !== pageId) {
@@ -120,8 +128,9 @@
     }
     if (scrollToElId) {
       requestAnimationFrame(() => {
-        const el = document.getElementById(scrollToElId);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        requestAnimationFrame(() => {
+          scrollToElementSafely(document.getElementById(scrollToElId));
+        });
       });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -443,8 +452,7 @@
 
     const ss = e.target.closest('[data-scroll-story]');
     if (ss) {
-      const el = document.getElementById(ss.dataset.scrollStory);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToElementSafely(document.getElementById(ss.dataset.scrollStory));
       return;
     }
 
