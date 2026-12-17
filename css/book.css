@@ -467,11 +467,11 @@ html, body {
 }
 
 .preface-sub-line {
-  font-size: 15px;
-  font-weight: 400;
-  color: var(--ink-muted);
+  font-size: 18.5px;
+  font-weight: 700;
+  color: var(--seal-red);
   letter-spacing: 0.14em;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .tree-scroll-hint {
