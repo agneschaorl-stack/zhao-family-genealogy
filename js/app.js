@@ -519,6 +519,12 @@
     const navBtn = e.target.closest('.nav-btn');
     if (navBtn) { switchView(navBtn.dataset.view); return; }
 
+    const scrollTargetBtn = e.target.closest('[data-scroll-target]');
+    if (scrollTargetBtn) {
+      scrollToElementSafely(document.getElementById(scrollTargetBtn.dataset.scrollTarget));
+      return;
+    }
+
     const jumpBtn = e.target.closest('[data-jump]');
     if (jumpBtn) { switchView(jumpBtn.dataset.jump); return; }
 
