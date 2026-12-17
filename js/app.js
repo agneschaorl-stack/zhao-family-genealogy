@@ -496,7 +496,10 @@
           <h2 class="story-title">${T(st.title)}</h2>
           <div class="story-sub">${T(st.subtitle)}</div>
           ${st.paragraphs.map(para => `<p>${T(para)}</p>`).join('')}
-          <button class="story-link-btn" data-story-view="${st.targetView}" data-story-cat="${st.targetCat}">${T('前往瀏覽相關珍藏影像')} →</button>
+          <div class="story-actions">
+            <button class="story-link-btn" data-story-view="${st.targetView}" data-story-cat="${st.targetCat}">${T('前往瀏覽相關珍藏影像')} →</button>
+            <button class="story-back-btn" data-go-back>← ${T('回前頁')}</button>
+          </div>
         </div>
       </article>
     `).join('');

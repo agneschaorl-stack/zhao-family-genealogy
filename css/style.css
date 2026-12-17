@@ -1601,23 +1601,48 @@ body {
   text-align: justify;
 }
 
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
 .story-link-btn {
   align-self: flex-start;
-  margin-top: 8px;
-  border: 1px solid var(--seal-red);
+  border: 1.5px solid var(--seal-red);
   background: transparent;
   color: var(--seal-red);
   padding: 7px 16px;
   border-radius: 999px;
   font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s;
 }
 .story-link-btn:hover {
   background: var(--seal-red);
   color: #fff;
+}
+
+.story-back-btn {
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.story-back-btn:hover {
+  border-color: var(--seal-red);
+  color: var(--seal-red);
+  background: #FFFDF8;
 }
 
 /* ---------- Modal（人物詳卡 & 影像燈箱） ---------- */
