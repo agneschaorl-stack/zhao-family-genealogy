@@ -498,7 +498,7 @@
           ${st.paragraphs.map(para => `<p>${T(para)}</p>`).join('')}
           <div class="story-actions">
             <button class="story-link-btn" data-story-view="${st.targetView}" data-story-cat="${st.targetCat}">${T('前往瀏覽相關珍藏影像')} →</button>
-            <button class="story-back-btn" data-go-back>← ${T('回前頁')}</button>
+            <button class="story-back-btn" data-back-heritage>← ${T('回前頁')}</button>
           </div>
         </div>
       </article>
@@ -517,6 +517,11 @@
 
   // ==================== 事件綁定 ====================
   document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-back-heritage]')) {
+      switchView('preface', false, 'featuredHeritageSection');
+      return;
+    }
+
     if (e.target.closest('[data-go-back]')) { goBack(); return; }
 
     const navBtn = e.target.closest('.nav-btn');

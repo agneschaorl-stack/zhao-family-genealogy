@@ -223,7 +223,7 @@
           ${st.paragraphs.map(p => `<p>${T(p)}</p>`).join('')}
           <div class="story-actions">
             <button class="story-link-btn" data-story-view="${st.targetView}" data-story-cat="${st.targetCat}">${T('前往瀏覽相關珍藏影像')} →</button>
-            <button class="story-back-btn" data-go-back>← ${T('回前頁')}</button>
+            <button class="story-back-btn" data-back-stories-top>← ${T('回前頁')}</button>
           </div>
         </div>
       </article>
@@ -446,6 +446,11 @@
 
   // ==================== 事件綁定 ====================
   document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-back-stories-top]')) {
+      scrollToElementSafely(document.getElementById('bookStoriesTop'));
+      return;
+    }
+
     if (e.target.closest('[data-go-back]')) { goBack(); return; }
     const gp = e.target.closest('[data-go-page]');
     if (gp) { goPage(gp.dataset.goPage); return; }
