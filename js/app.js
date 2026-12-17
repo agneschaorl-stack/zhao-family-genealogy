@@ -48,7 +48,7 @@
       if (!searchInput.dataset.origPh) searchInput.dataset.origPh = searchInput.placeholder;
       searchInput.placeholder = T(searchInput.dataset.origPh);
     }
-    document.title = T('望月長河・趙氏家譜｜河北望都所藥村趙氏世代紀實（1881—2026）');
+    document.title = T('曉樓遺澤・望月長河｜河北望都趙氏家譜');
     document.documentElement.setAttribute('data-lang', state.lang);
     document.documentElement.setAttribute('lang', state.lang === 'sc' ? 'zh-Hans' : 'zh-Hant');
 
